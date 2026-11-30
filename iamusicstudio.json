@@ -1771,13 +1771,12 @@
         "Saudade"
       ],
       "sections": {
-        "Intro": "A luz da fogueira, um brilho no olhar\nMe fez recordar o teu jeito de amar.\nO cheiro do campo que a brisa soprou,\nO eco da voz que um dia me chamou.",
-        "Verso 1": "Disseram que a estrela que agora te guia,\nTem um brilho que rouba a poesia.\nConheço tão bem o que te faz sonhar,\nFui eu quem te ensinou a vida a bailar.\n\nA gente se perde, se afoga em um mar,\nDe mágoas antigas, sem se explicar.\nA vida nos cobra com tanta razão,\nUm novo caminho na solidão.",
-        "Pré-Refrão": "O tempo apagou marcas de um adeus, \nMas sinto em meu peito o que era de nós dois.\nQuero sentir o abraço que me faz vibrar,\nUm eterno instante, sem mais me calar.",
-        "Refrão": "Meu amor por você não vai se apagar,\nEm meus braços é o seu lugar.\nEssência que pulsa, que o tempo não traz,\nA sua mais pura verdade, em completa paz.",
-        "Verso 2": "Falam dos risos que te fazem flutuar,\nDe um novo futuro, um novo lugar.\nEu sei o sabor do teu beijo molhado,\nE os planos que fiz pra te ter ao meu lado.\n\nNão busco desculpas, nem nada de novo,\nO sol já desponta, esqueça o que provo.\nA estrada te chama, sem ter o que esconder,\nO meu amanhecer, com você, vai renascer.",
-        "Bridge": "As juras que escuta, eu sei que valem,\nMas a marca mais funda em nós, eu jamais te falo.\nHouve um tempo que o pranto era só meu,\nHoje eu vejo o seu brilho em outro céu.",
-        "Refrão Final": "Meu amor por você não vai se apagar,\nEm meus braços é o seu lugar.\nEssência que pulsa, que o tempo não traz,\nA sua mais pura verdade, em completa paz.\nFarol que me guia, em noites de cais,\nMeu eterno amor, que sempre me traz."
+        "Verse 1": "No começo era só conversa sem intenção\nUm olhar diferente que mexeu com a razão\nVocê tirou a aliança e guardou sem falar\nMe beijou como alguém que tava livre pra amar\nQuando eu fui perceber, já tava envolvido\nPreso nessa história, num jogo proibido",
+        "Verse 2": "Depois veio o choque, o segredo no ar\nDescobri que você tinha um outro lugar\nApaga as mensagens antes de entrar no portão\nDeixando em pedaços o meu coração\nDiz que gosta de mim, que comigo é diferente\nMas na luz do dia finge que nem vê a gente",
+        "Chorus": "Me chama na calada quando a casa dorme\nAparece no escuro e depois logo some\nCansei de ser o erro, o amor pela metade\nEncontro às escondidas, longe da verdade\nEu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir!",
+        "Verse 3": "O seu perfume fica no meu travesseiro\nMas você nunca fica um fim de semana inteiro\nJá passei tempo demais esperando você ligar\nOlhando pro relógio sem saber se vai chegar\nEu tentei segurar, engoli esse ciúme\nMas amar escondido virou um mau costume",
+        "Pre-Chorus": "Chegou no limite, eu não aguento mais\nViver de migalhas e ficar pra trás\nSe você não escolhe, eu decido por nós dois\nQuem ama de verdade não deixa pra depois!",
+        "Outro Verse": "Então hoje eu paro, não vou mais atender\nPor mais que esse peito ainda queira você\nSe um dia você for livre pra amar sem medo\nMe procura de dia, longe desse segredo\n\nPorque eu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir."
       },
       "suno_style": "raspy male tenor, heartfelt, acoustic guitar, soft percussion",
       "instruments": [
@@ -1793,27 +1792,27 @@
       "duration": "normal"
     },
     "sections": {
-      "Intro": "A luz da fogueira, um brilho no olhar\nMe fez recordar o teu jeito de amar.\nO cheiro do campo que a brisa soprou,\nO eco da voz que um dia me chamou.",
-      "Verso 1": "Disseram que a estrela que agora te guia,\nTem um brilho que rouba a poesia.\nConheço tão bem o que te faz sonhar,\nFui eu quem te ensinou a vida a bailar.\n\nA gente se perde, se afoga em um mar,\nDe mágoas antigas, sem se explicar.\nA vida nos cobra com tanta razão,\nUm novo caminho na solidão.",
-      "Pré-Refrão": "O tempo apagou marcas de um adeus, \nMas sinto em meu peito o que era de nós dois.\nQuero sentir o abraço que me faz vibrar,\nUm eterno instante, sem mais me calar.",
-      "Refrão": "Meu amor por você não vai se apagar,\nEm meus braços é o seu lugar.\nEssência que pulsa, que o tempo não traz,\nA sua mais pura verdade, em completa paz.",
-      "Verso 2": "Falam dos risos que te fazem flutuar,\nDe um novo futuro, um novo lugar.\nEu sei o sabor do teu beijo molhado,\nE os planos que fiz pra te ter ao meu lado.\n\nNão busco desculpas, nem nada de novo,\nO sol já desponta, esqueça o que provo.\nA estrada te chama, sem ter o que esconder,\nO meu amanhecer, com você, vai renascer.",
-      "Bridge": "As juras que escuta, eu sei que valem,\nMas a marca mais funda em nós, eu jamais te falo.\nHouve um tempo que o pranto era só meu,\nHoje eu vejo o seu brilho em outro céu.",
-      "Refrão Final": "Meu amor por você não vai se apagar,\nEm meus braços é o seu lugar.\nEssência que pulsa, que o tempo não traz,\nA sua mais pura verdade, em completa paz.\nFarol que me guia, em noites de cais,\nMeu eterno amor, que sempre me traz."
+      "Verse 1": "No começo era só conversa sem intenção\nUm olhar diferente que mexeu com a razão\nVocê tirou a aliança e guardou sem falar\nMe beijou como alguém que tava livre pra amar\nQuando eu fui perceber, já tava envolvido\nPreso nessa história, num jogo proibido",
+      "Verse 2": "Depois veio o choque, o segredo no ar\nDescobri que você tinha um outro lugar\nApaga as mensagens antes de entrar no portão\nDeixando em pedaços o meu coração\nDiz que gosta de mim, que comigo é diferente\nMas na luz do dia finge que nem vê a gente",
+      "Chorus": "Me chama na calada quando a casa dorme\nAparece no escuro e depois logo some\nCansei de ser o erro, o amor pela metade\nEncontro às escondidas, longe da verdade\nEu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir!",
+      "Verse 3": "O seu perfume fica no meu travesseiro\nMas você nunca fica um fim de semana inteiro\nJá passei tempo demais esperando você ligar\nOlhando pro relógio sem saber se vai chegar\nEu tentei segurar, engoli esse ciúme\nMas amar escondido virou um mau costume",
+      "Pre-Chorus": "Chegou no limite, eu não aguento mais\nViver de migalhas e ficar pra trás\nSe você não escolhe, eu decido por nós dois\nQuem ama de verdade não deixa pra depois!",
+      "Outro Verse": "Então hoje eu paro, não vou mais atender\nPor mais que esse peito ainda queira você\nSe um dia você for livre pra amar sem medo\nMe procura de dia, longe desse segredo\n\nPorque eu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir."
     },
     "struct": [
-      "Intro",
-      "Verso 1",
-      "Pré-Refrão",
-      "Refrão",
-      "Verso 2",
-      "Bridge",
-      "Refrão Final"
+      "Verse 1",
+      "Verse 2",
+      "Chorus",
+      "Verse 3",
+      "Pre-Chorus",
+      "Chorus",
+      "Outro Verse"
     ],
     "audio": "https://res.cloudinary.com/ppylrh6g/video/upload/v1791241527/hvzhgia3rnwl9hkaatk8.mp3",
     "plays": 21,
-    "_mtime": 1796077833662,
-    "audioDur": 237.792
+    "_mtime": 1796077839176,
+    "audioDur": 237.792,
+    "_editedText": "[Verse 1]\nNo começo era só conversa sem intenção\nUm olhar diferente que mexeu com a razão\nVocê tirou a aliança e guardou sem falar\nMe beijou como alguém que tava livre pra amar\nQuando eu fui perceber, já tava envolvido\nPreso nessa história, num jogo proibido\n\n[Verse 2]\nDepois veio o choque, o segredo no ar\nDescobri que você tinha um outro lugar\nApaga as mensagens antes de entrar no portão\nDeixando em pedaços o meu coração\nDiz que gosta de mim, que comigo é diferente\nMas na luz do dia finge que nem vê a gente\n\n[Chorus]\nMe chama na calada quando a casa dorme\nAparece no escuro e depois logo some\nCansei de ser o erro, o amor pela metade\nEncontro às escondidas, longe da verdade\nEu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir!\n\n[Verse 3]\nO seu perfume fica no meu travesseiro\nMas você nunca fica um fim de semana inteiro\nJá passei tempo demais esperando você ligar\nOlhando pro relógio sem saber se vai chegar\nEu tentei segurar, engoli esse ciúme\nMas amar escondido virou um mau costume\n\n[Pre-Chorus]\nChegou no limite, eu não aguento mais\nViver de migalhas e ficar pra trás\nSe você não escolhe, eu decido por nós dois\nQuem ama de verdade não deixa pra depois!\n\n[Chorus]\nMe chama na calada quando a casa dorme\nAparece no escuro e depois logo some\nCansei de ser o erro, o amor pela metade\nEncontro às escondidas, longe da verdade\nEu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir!\n\n[Outro Verse]\nEntão hoje eu paro, não vou mais atender\nPor mais que esse peito ainda queira você\nSe um dia você for livre pra amar sem medo\nMe procura de dia, longe desse segredo\n\nPorque eu quero ter alguém que eu possa assumir\nNão quem me ama à noite e de manhã vai fugir."
   },
   {
     "id": 1781388424432,
