@@ -1,14 +1,14 @@
 [
   {
     "id": 1796248763641,
-    "title": "AMOR QUE FICOU",
+    "title": "O AMOR QUE FICOU",
     "genre": "Pagode",
     "mood": "Romantico",
     "bpm": 90,
     "duration": "normal",
     "date": "02/12/2026",
     "song": {
-      "title": "AMOR QUE FICOU",
+      "title": "O AMOR QUE FICOU",
       "subtitle": "",
       "key": "",
       "chords": "",
@@ -56,8 +56,8 @@
     ],
     "audio": "https://res.cloudinary.com/ppylrh6g/video/upload/v1796248761/bytsmuxw49pq40dzuerp.mp3",
     "audioDur": 202.392,
-    "_mtime": 1796248821619,
-    "plays": 1
+    "_mtime": 1796248856638,
+    "plays": 2
   },
   {
     "id": 1796077543285,
