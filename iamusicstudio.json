@@ -1,5 +1,64 @@
 [
   {
+    "id": 1796248763641,
+    "title": "AMOR QUE FICOU",
+    "genre": "Pagode",
+    "mood": "Romantico",
+    "bpm": 90,
+    "duration": "normal",
+    "date": "02/12/2026",
+    "song": {
+      "title": "AMOR QUE FICOU",
+      "subtitle": "",
+      "key": "",
+      "chords": "",
+      "vibe": "",
+      "style_tags": [],
+      "sections": {
+        "Verse 1": "",
+        "Male vocal with solo cavaquinho only": "Eu mesmo falei pra você ir embora\nAchei que passava, mas o tempo demora\nFiquei revirando as nossas memórias\nOlhando as suas coisas, lembrando das histórias\nA casa em silêncio me faz perceber\nQue eu não sei mais viver longe de você",
+        "Verse 2": "A noite passa e o sono não vem\nAcordo cansado, sem ter ninguém\nA cama vazia parece gigante\nA saudade aperta a cada instante\nTentei ser forte, tentei disfarçar\nMas o meu peito só sabe te chamar",
+        "Chorus": "Não quero mais lembrar de quem falhou\nNem quem foi o culpado, o que passou, passou\nAgora só quero ter você de volta pra mim\nO nosso amor não pode terminar assim\nDeixa tudo pra trás, vem me abraçar\nQue o meu coração só sabe te amar!",
+        "Short cavaquinho solo": "",
+        "Verse 3": "Fui deitar com saudade, pensando em nós dois\nSonhei com o teu beijo e o que vinha depois\nUm sonho tão bom que eu não quis acordar\nVocê tava comigo, no mesmo lugar\nMas abri os meus olhos e não te encontrei\nE no meio da noite o teu nome eu chamei",
+        "Pre-Chorus": "Foi aí que eu vi que não dá pra fingir\nQue eu consigo viver sem você por aqui\nDeixa a mágoa de lado, me dá a tua mão\nE escuta o que pede o meu coração!",
+        "Outro": "Então volta pra casa, não precisa explicar\nA porta tá aberta pro nosso amor entrar\nSem olhar pra trás, sem cobrar quem errou\nO que importa agora é o amor que ficou\nVem ficar comigo, vem me dar a tua paz\nDo teu lado eu não te solto nunca mais."
+      },
+      "suno_style": "",
+      "instruments": [],
+      "production_notes": "",
+      "bpm": 90,
+      "genre": "Pagode",
+      "mood": "Romantico",
+      "voice": "",
+      "duration": "normal"
+    },
+    "sections": {
+      "Verse 1": "",
+      "Male vocal with solo cavaquinho only": "Eu mesmo falei pra você ir embora\nAchei que passava, mas o tempo demora\nFiquei revirando as nossas memórias\nOlhando as suas coisas, lembrando das histórias\nA casa em silêncio me faz perceber\nQue eu não sei mais viver longe de você",
+      "Verse 2": "A noite passa e o sono não vem\nAcordo cansado, sem ter ninguém\nA cama vazia parece gigante\nA saudade aperta a cada instante\nTentei ser forte, tentei disfarçar\nMas o meu peito só sabe te chamar",
+      "Chorus": "Não quero mais lembrar de quem falhou\nNem quem foi o culpado, o que passou, passou\nAgora só quero ter você de volta pra mim\nO nosso amor não pode terminar assim\nDeixa tudo pra trás, vem me abraçar\nQue o meu coração só sabe te amar!",
+      "Short cavaquinho solo": "",
+      "Verse 3": "Fui deitar com saudade, pensando em nós dois\nSonhei com o teu beijo e o que vinha depois\nUm sonho tão bom que eu não quis acordar\nVocê tava comigo, no mesmo lugar\nMas abri os meus olhos e não te encontrei\nE no meio da noite o teu nome eu chamei",
+      "Pre-Chorus": "Foi aí que eu vi que não dá pra fingir\nQue eu consigo viver sem você por aqui\nDeixa a mágoa de lado, me dá a tua mão\nE escuta o que pede o meu coração!",
+      "Outro": "Então volta pra casa, não precisa explicar\nA porta tá aberta pro nosso amor entrar\nSem olhar pra trás, sem cobrar quem errou\nO que importa agora é o amor que ficou\nVem ficar comigo, vem me dar a tua paz\nDo teu lado eu não te solto nunca mais."
+    },
+    "struct": [
+      "Verse 1",
+      "Male vocal with solo cavaquinho only",
+      "Verse 2",
+      "Chorus",
+      "Short cavaquinho solo",
+      "Verse 3",
+      "Pre-Chorus",
+      "Chorus",
+      "Outro"
+    ],
+    "audio": "https://res.cloudinary.com/ppylrh6g/video/upload/v1796248761/bytsmuxw49pq40dzuerp.mp3",
+    "audioDur": 202.392,
+    "_mtime": 1796248763681
+  },
+  {
     "id": 1796077543285,
     "title": "EU QUERO TER ALGUÉM",
     "genre": "Sertanejo",
