@@ -1,5 +1,61 @@
 [
   {
+    "id": 1796581703630,
+    "title": "OLHA NOS MEUS OLHOS",
+    "genre": "Pagode",
+    "mood": "Romântico",
+    "bpm": 92,
+    "duration": "normal",
+    "date": "06/12/2026",
+    "song": {
+      "title": "OLHA NOS MEUS OLHOS",
+      "subtitle": "",
+      "key": "",
+      "chords": "",
+      "vibe": "",
+      "style_tags": [],
+      "sections": {
+        "Verse 1": "Eu sei que eu errei, não tenho desculpa\nCarrego no peito o peso da culpa\nTroquei o certo por uma ilusão\nE fiz doer o teu coração\nBastou uma noite pra tudo acabar\nE agora eu só quero poder te encontrar",
+        "Verse 2": "Te ligo todo dia, você não quer atender\nTô pagando o preço de fazer você sofrer\nEu olho as nossas fotos e a saudade só aumenta\nSem o teu abraço o meu peito não aguenta\nEu sei que eu vacilei, quebrei a confiança\nMas eu vou te procurar, não perco a esperança",
+        "Chorus": "Olha nos meus olhos, deixa eu te mostrar\nQue eu tiro essa dor que eu pus no teu olhar\nEu mudo o meu jeito, eu faço o que for\nPra reconquistar de novo o teu amor\nNão fecha a porta, volta logo pra mim\nA nossa história não merece um fim!",
+        "Instrumental Break": "",
+        "Verse 3": "Tô aqui na tua porta, não vou desistir\nMesmo que agora não queira me ouvir\nEu espero o tempo que você precisar\nAté o teu sorriso voltar a brilhar\nEu aprendi na dor a te dar valor\nE hoje eu só quero viver o teu amor",
+        "Pre-Chorus": "Eu sei que a mágoa ainda faz doer\nMas tudo o que eu quero é cuidar de você\nMe dá a tua mão, deixa o medo pra trás\nEu juro que eu não te magoo nunca mais!",
+        "Outro": "Então vem pros meus braços, vem ficar aqui\nQue eu vou passar a vida te fazendo sorrir\nEsquece o que passou, acredita em nós dois\nO nosso amor é forte, não deixa pra depois\nMe dá o teu abraço, vem ser o meu lugar\nQue eu quero a vida inteira só pra te amar."
+      },
+      "suno_style": "",
+      "instruments": [],
+      "production_notes": "",
+      "bpm": 92,
+      "genre": "Pagode",
+      "mood": "Romântico",
+      "voice": "",
+      "duration": "normal"
+    },
+    "sections": {
+      "Verse 1": "Eu sei que eu errei, não tenho desculpa\nCarrego no peito o peso da culpa\nTroquei o certo por uma ilusão\nE fiz doer o teu coração\nBastou uma noite pra tudo acabar\nE agora eu só quero poder te encontrar",
+      "Verse 2": "Te ligo todo dia, você não quer atender\nTô pagando o preço de fazer você sofrer\nEu olho as nossas fotos e a saudade só aumenta\nSem o teu abraço o meu peito não aguenta\nEu sei que eu vacilei, quebrei a confiança\nMas eu vou te procurar, não perco a esperança",
+      "Chorus": "Olha nos meus olhos, deixa eu te mostrar\nQue eu tiro essa dor que eu pus no teu olhar\nEu mudo o meu jeito, eu faço o que for\nPra reconquistar de novo o teu amor\nNão fecha a porta, volta logo pra mim\nA nossa história não merece um fim!",
+      "Instrumental Break": "",
+      "Verse 3": "Tô aqui na tua porta, não vou desistir\nMesmo que agora não queira me ouvir\nEu espero o tempo que você precisar\nAté o teu sorriso voltar a brilhar\nEu aprendi na dor a te dar valor\nE hoje eu só quero viver o teu amor",
+      "Pre-Chorus": "Eu sei que a mágoa ainda faz doer\nMas tudo o que eu quero é cuidar de você\nMe dá a tua mão, deixa o medo pra trás\nEu juro que eu não te magoo nunca mais!",
+      "Outro": "Então vem pros meus braços, vem ficar aqui\nQue eu vou passar a vida te fazendo sorrir\nEsquece o que passou, acredita em nós dois\nO nosso amor é forte, não deixa pra depois\nMe dá o teu abraço, vem ser o meu lugar\nQue eu quero a vida inteira só pra te amar."
+    },
+    "struct": [
+      "Verse 1",
+      "Verse 2",
+      "Chorus",
+      "Instrumental Break",
+      "Verse 3",
+      "Pre-Chorus",
+      "Chorus",
+      "Outro"
+    ],
+    "audio": "https://res.cloudinary.com/ppylrh6g/video/upload/v1796581701/cqkrwge4q8byivcdwlqo.mp3",
+    "audioDur": 204.384,
+    "_mtime": 1796581703669
+  },
+  {
     "id": 1796248763641,
     "title": "O AMOR QUE FICOU",
     "genre": "Pagode",
