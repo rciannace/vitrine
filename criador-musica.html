@@ -4274,8 +4274,26 @@ function spHandleAudioFail(e){
     setTimeout(()=>showToast("❌ Vários áudios falharam — verifique o Cloudinary","err"),2000);
   }
 }
+// Mantém a saída de som do celular "acordada" entre uma música e outra.
+// Com a tela apagada, o Android fecha o som quando uma música termina e leva alguns
+// segundos para reabrir — por isso a próxima parecia começar já no 3º ou 4º segundo.
+// Um som inaudível contínuo (Web Audio) evita esse fechamento.
+function spManterSomAtivo(ligar){
+  try{
+    if(ligar===false){if(window._spAC&&window._spAC.state==="running")window._spAC.suspend();return;}
+    if(!window._spAC){
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+      const ac=new AC(), o=ac.createOscillator(), g=ac.createGain();
+      o.frequency.value=30; g.gain.value=0.00001;   // inaudível
+      o.connect(g); g.connect(ac.destination); o.start();
+      window._spAC=ac;
+    }
+    if(window._spAC.state!=="running")window._spAC.resume();
+  }catch(_){}
+}
 function spPlay(i,voltando){
   if(!spQueue[i])return;
+  spManterSomAtivo(true);
   const anterior=spQueue[spIndex]&&spQueue[spIndex].id;
   if(!voltando&&anterior&&anterior!==spQueue[i].id){_spHist.push(anterior);if(_spHist.length>200)_spHist.shift();}
   spIndex=i;
@@ -4285,6 +4303,7 @@ function spPlay(i,voltando){
   const audio=document.getElementById("sp-audio");
   const usedLight=audioPlayUrl(e)!==e.audio;
   audio.src=audioPlayUrl(e);
+  try{audio.currentTime=0;}catch(_){}
   audio.play().then(()=>{
     _spFailStreak=0;
     spPlaying=true;
@@ -4473,8 +4492,8 @@ function spUpdateUI(){
     const h=history.find(x=>x.id===window._spCurrentId);
     if(h&&!h.audioDur&&audio.duration&&isFinite(audio.duration)){h.audioDur=Math.round(audio.duration);saveLocal();}
   });
-  audio.addEventListener("play",()=>{spPlaying=true;spUpdateUI();spSyncLibUI();try{navigator.mediaSession.playbackState="playing";}catch(_){}});
-  audio.addEventListener("pause",()=>{spPlaying=false;spUpdateUI();spSyncLibUI();if(!audio.ended){try{navigator.mediaSession.playbackState="paused";}catch(_){}}});
+  audio.addEventListener("play",()=>{spManterSomAtivo(true);spPlaying=true;spUpdateUI();spSyncLibUI();try{navigator.mediaSession.playbackState="playing";}catch(_){}});
+  audio.addEventListener("pause",()=>{spPlaying=false;spUpdateUI();spSyncLibUI();if(!audio.ended){try{navigator.mediaSession.playbackState="paused";}catch(_){}spManterSomAtivo(false);}});
 })();
 function openPasteLyrics(){
   document.getElementById("paste-lyrics-ta").value="";
