@@ -1139,6 +1139,7 @@ window.amsAuthReady=(async()=>{
 
   <!-- AUDIO ELEMENT -->
   <audio id="sp-audio"></audio>
+  <audio id="sp-audio-b" preload="auto"></audio>
 
   <!-- MODAL COLAR LETRA -->
   <div id="paste-overlay" style="display:none;position:fixed;inset:0;background:#0008;z-index:500" onclick="closePasteLyrics()"></div>
@@ -4295,8 +4296,20 @@ function spManterSomAtivo(ligar){
 // Assim, quando a música acaba com a tela apagada, a próxima já está no celular e não
 // depende da internet (que o Android segura com a tela desligada).
 window._spProx=null;      // {idx,id} próxima escolhida
-window._spProxBlob=null;  // {id,url} arquivo da próxima já baixado
-window._spBlobAtual=null; // url do arquivo baixado que está tocando
+window._spTrocando=false;
+// registro simples para diagnóstico (toque 3x no tempo do player para ver)
+function spLog(m){try{const l=JSON.parse(localStorage.getItem("sp_log")||"[]");const d=new Date();
+  l.push(d.toLocaleTimeString("pt-BR")+(document.hidden?" [tela off] ":" ")+m);while(l.length>80)l.shift();
+  localStorage.setItem("sp_log",JSON.stringify(l));}catch(_){}}
+document.addEventListener("visibilitychange",()=>spLog(document.hidden?"tela apagou / app em segundo plano":"tela voltou"));
+function spVerLog(){
+  let o=document.getElementById("sp-log-ov");
+  if(!o){o=document.createElement("div");o.id="sp-log-ov";o.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);padding:16px;overflow:auto;color:#fff;font:11px/1.5 monospace";document.body.appendChild(o);}
+  const l=JSON.parse(localStorage.getItem("sp_log")||"[]");
+  o.innerHTML='<button onclick="this.parentNode.remove()" style="position:sticky;top:0;float:right;padding:8px 14px;border-radius:8px;border:none;background:#f97316;color:#fff;font-weight:700">Fechar</button><b>Registro do player</b><br><br>'+l.map(x=>x.replace(/</g,"&lt;")).join("<br>");
+}
+let _spCurTaps=[];
+document.addEventListener("click",ev=>{if(!ev.target||ev.target.id!=="sp-cur")return;const t=Date.now();_spCurTaps=_spCurTaps.filter(x=>t-x<1500);_spCurTaps.push(t);if(_spCurTaps.length>=3){_spCurTaps=[];spVerLog();}});
 function spEscolherProxima(){
   if(!spQueue.length)return -1;
   if(manualQueue.length>0){const idx=spQueue.findIndex(x=>x.id===manualQueue[0].id);if(idx>=0)return idx;}
@@ -4305,6 +4318,23 @@ function spEscolherProxima(){
   if(n<spQueue.length)return n;
   return spRepeat==="all"?0:-1;
 }
+function spLimparPlayer(el){
+  if(!el)return;
+  const b=el.dataset.blob;
+  try{el.pause();}catch(_){}
+  el.removeAttribute("src");el.dataset.entryId="";el.dataset.blob="";
+  try{el.load();}catch(_){}
+  if(b)URL.revokeObjectURL(b);
+}
+function spCarregarReserva(e,src,blobUrl){
+  const B=document.getElementById("sp-audio-b"); if(!B)return;
+  const antigo=B.dataset.blob;
+  B.src=src; B.dataset.entryId=e.id; B.dataset.blob=blobUrl||""; B.preload="auto";
+  try{B.load();}catch(_){}
+  if(antigo&&antigo!==blobUrl)URL.revokeObjectURL(antigo);
+}
+// Escolhe a próxima música com antecedência e deixa ela carregada no player reserva.
+// No fim da atual, o reserva começa na hora (sem depender da internet com a tela apagada).
 function spPrepararProxima(){
   try{
     if(spRepeat==="one"){window._spProx=null;return;}
@@ -4312,14 +4342,16 @@ function spPrepararProxima(){
     if(idx<0||!spQueue[idx]){window._spProx=null;return;}
     const e=spQueue[idx];
     window._spProx={idx,id:e.id};
-    if(window._spProxBlob&&window._spProxBlob.id===e.id)return;
-    if(window._spProxBlob){URL.revokeObjectURL(window._spProxBlob.url);window._spProxBlob=null;}
+    const B=document.getElementById("sp-audio-b");
+    if(B&&B.dataset.entryId===e.id)return;      // já está carregada
     const url=audioPlayUrl(e);
     fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>{
       if(!window._spProx||window._spProx.id!==e.id)return;
-      if(window._spProxBlob)URL.revokeObjectURL(window._spProxBlob.url);
-      window._spProxBlob={id:e.id,url:URL.createObjectURL(b)};
-    }).catch(()=>{});
+      const bu=URL.createObjectURL(b); spCarregarReserva(e,bu,bu); spLog("próxima baixada: "+(e.title||e.id));
+    }).catch(()=>{
+      if(!window._spProx||window._spProx.id!==e.id)return;
+      spCarregarReserva(e,url,""); spLog("próxima carregando pela internet: "+(e.title||e.id));
+    });
   }catch(_){}
 }
 function spPlay(i,voltando){
@@ -4331,13 +4363,27 @@ function spPlay(i,voltando){
   const e=spQueue[i];
   _shufTocadas.add(e.id);                             // marca como tocada nesta rodada
   window._spCurrentId=e.id;
-  const audio=document.getElementById("sp-audio");
+  let audio=document.getElementById("sp-audio");
   const usedLight=audioPlayUrl(e)!==e.audio;
-  const pronto=window._spProxBlob&&window._spProxBlob.id===e.id?window._spProxBlob:null;
-  if(window._spBlobAtual&&(!pronto||window._spBlobAtual!==pronto.url)){URL.revokeObjectURL(window._spBlobAtual);window._spBlobAtual=null;}
-  if(pronto){audio.src=pronto.url;window._spBlobAtual=pronto.url;window._spProxBlob=null;}
-  else audio.src=audioPlayUrl(e);
-  try{audio.currentTime=0;}catch(_){}
+  const R=document.getElementById("sp-audio-b");
+  if(R&&R.dataset.entryId===e.id&&R.getAttribute("src")){
+    // troca de papel: o reserva vira o player principal, sem parar o som
+    const A=audio;
+    A.id="sp-audio-b"; R.id="sp-audio"; audio=R;
+    R.volume=A.volume; R.muted=A.muted;
+    try{R.currentTime=0;}catch(_){}
+    spLog("tocando (já carregada): "+(e.title||e.id));
+    const p=R.play();
+    spLimparPlayer(A);
+    window._spProx=null;
+    p.then(()=>0,()=>0);
+  }else{
+    if(audio.dataset.blob){const b=audio.dataset.blob;audio.dataset.blob="";setTimeout(()=>URL.revokeObjectURL(b),0);}
+    audio.dataset.entryId=e.id;
+    audio.src=audioPlayUrl(e);
+    try{audio.currentTime=0;}catch(_){}
+    spLog("tocando (internet): "+(e.title||e.id));
+  }
   audio.play().then(()=>{
     _spFailStreak=0;
     spPlaying=true;
@@ -4359,14 +4405,15 @@ function spPlay(i,voltando){
           {src:"https://raw.githubusercontent.com/rciannace/rciannace.github.io/main/favicon.png",sizes:"512x512",type:"image/png"}
         ]
       });
-      navigator.mediaSession.setActionHandler("play",()=>{audio.play();spPlaying=true;spUpdateUI();});
-      navigator.mediaSession.setActionHandler("pause",()=>{audio.pause();spPlaying=false;spUpdateUI();});
+      navigator.mediaSession.setActionHandler("play",()=>{document.getElementById("sp-audio").play();spPlaying=true;spUpdateUI();});
+      navigator.mediaSession.setActionHandler("pause",()=>{document.getElementById("sp-audio").pause();spPlaying=false;spUpdateUI();});
       navigator.mediaSession.setActionHandler("previoustrack",()=>spPrev());
       navigator.mediaSession.setActionHandler("nexttrack",()=>spNext());
-      navigator.mediaSession.setActionHandler("seekto",(d)=>{if(d.seekTime)audio.currentTime=d.seekTime;});
+      navigator.mediaSession.setActionHandler("seekto",(d)=>{if(d.seekTime)document.getElementById("sp-audio").currentTime=d.seekTime;});
       try{navigator.mediaSession.playbackState="playing";}catch(_){}
     }
   }).catch(err=>{
+    spLog("falhou ao tocar: "+(err&&err.name||err));
     if(usedLight&&!window._cldNoLight){window._cldNoLight=true;spPlay(i);return;} // tenta o original
     spHandleAudioFail(e);
   });
@@ -4491,17 +4538,29 @@ function spUpdateUI(){
 }
 
 // Audio events
-(function(){
-  const audio=document.getElementById("sp-audio");
+function spLigarEventos(audio){
   if(!audio)return;
-  audio.addEventListener("timeupdate",()=>{
+  const ativo=()=>audio.id==="sp-audio";
+  audio.addEventListener("timeupdate",()=>{if(!ativo())return;
     if(!audio.duration)return;
+    if(!window._spTrocando&&spRepeat!=="one"&&isFinite(audio.duration)&&audio.duration-audio.currentTime<=0.5&&audio.currentTime>1){
+      const px=window._spProx, R=document.getElementById("sp-audio-b");
+      const filaOk=!manualQueue.length||(px&&manualQueue[0].id===px.id);
+      if(px&&filaOk&&R&&R.dataset.entryId===px.id&&R.readyState>=3&&spQueue[px.idx]&&spQueue[px.idx].id===px.id){
+        window._spTrocando=true;
+        if(manualQueue.length&&manualQueue[0].id===px.id){manualQueue.shift();if(_queueOpen)renderQueue();}
+        spLog("fim da música — emendando a próxima");
+        try{spPlay(px.idx);}finally{window._spTrocando=false;}
+        return;
+      }
+    }
     const pct=(audio.currentTime/audio.duration)*100;
     document.getElementById("sp-bar").style.width=pct+"%";
     document.getElementById("sp-cur").textContent=spFmt(audio.currentTime);
     document.getElementById("sp-dur").textContent=spFmt(audio.duration);
   });
-  audio.addEventListener("ended",()=>{
+  audio.addEventListener("ended",()=>{if(!ativo())return;
+    spLog("música terminou");
     if(spQueue.length===0)return;
     if(spRepeat==="one"){audio.currentTime=0;audio.play();return;}
     const px=window._spProx;
@@ -4529,13 +4588,15 @@ function spUpdateUI(){
       }
     }
   });
-  audio.addEventListener("loadedmetadata",()=>{
+  audio.addEventListener("loadedmetadata",()=>{if(!ativo())return;
     const h=history.find(x=>x.id===window._spCurrentId);
     if(h&&!h.audioDur&&audio.duration&&isFinite(audio.duration)){h.audioDur=Math.round(audio.duration);saveLocal();}
   });
-  audio.addEventListener("play",()=>{spManterSomAtivo(true);spPlaying=true;spUpdateUI();spSyncLibUI();try{navigator.mediaSession.playbackState="playing";}catch(_){}});
-  audio.addEventListener("pause",()=>{spPlaying=false;spUpdateUI();spSyncLibUI();if(!audio.ended){try{navigator.mediaSession.playbackState="paused";}catch(_){}spManterSomAtivo(false);}});
-})();
+  audio.addEventListener("play",()=>{if(!ativo())return;spManterSomAtivo(true);spPlaying=true;spUpdateUI();spSyncLibUI();try{navigator.mediaSession.playbackState="playing";}catch(_){}});
+  audio.addEventListener("pause",()=>{if(!ativo())return;spPlaying=false;spUpdateUI();spSyncLibUI();if(!audio.ended){try{navigator.mediaSession.playbackState="paused";}catch(_){}spManterSomAtivo(false);}});
+}
+spLigarEventos(document.getElementById("sp-audio"));
+spLigarEventos(document.getElementById("sp-audio-b"));
 function openPasteLyrics(){
   document.getElementById("paste-lyrics-ta").value="";
   document.getElementById("paste-overlay").style.display="block";
