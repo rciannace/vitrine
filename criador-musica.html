@@ -4076,7 +4076,7 @@ function genreColor(g){
   return map[g]||"linear-gradient(135deg,#f97316,#ef4444)";
 }
 
-function spToggleShuffle(){
+function spToggleShuffle(){setTimeout(spPrepararProxima,0);
   spShuffle=!spShuffle;
   const atual=spQueue[spIndex]&&spQueue[spIndex].id;
   _shufTocadas=new Set(atual?[atual]:[]);             // nova rodada a partir da música atual
@@ -4084,7 +4084,7 @@ function spToggleShuffle(){
   const btn=document.getElementById("sp-shuffle-btn");
   if(btn)btn.className="sp-btn"+(spShuffle?" active-mode":"");
 }
-function spToggleRepeat(){
+function spToggleRepeat(){setTimeout(spPrepararProxima,0);
   const modes=["none","all","one"];
   spRepeat=modes[(modes.indexOf(spRepeat)+1)%3];
   const btn=document.getElementById("sp-repeat-btn");
@@ -4284,11 +4284,42 @@ function spManterSomAtivo(ligar){
     if(!window._spAC){
       const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
       const ac=new AC(), o=ac.createOscillator(), g=ac.createGain();
-      o.frequency.value=30; g.gain.value=0.00001;   // inaudível
+      o.frequency.value=30; g.gain.value=0.0005;    // inaudível (30 Hz), mas o Chrome entende que a página está tocando
       o.connect(g); g.connect(ac.destination); o.start();
       window._spAC=ac;
     }
     if(window._spAC.state!=="running")window._spAC.resume();
+  }catch(_){}
+}
+// Escolhe a próxima música com antecedência e baixa o arquivo inteiro enquanto a atual toca.
+// Assim, quando a música acaba com a tela apagada, a próxima já está no celular e não
+// depende da internet (que o Android segura com a tela desligada).
+window._spProx=null;      // {idx,id} próxima escolhida
+window._spProxBlob=null;  // {id,url} arquivo da próxima já baixado
+window._spBlobAtual=null; // url do arquivo baixado que está tocando
+function spEscolherProxima(){
+  if(!spQueue.length)return -1;
+  if(manualQueue.length>0){const idx=spQueue.findIndex(x=>x.id===manualQueue[0].id);if(idx>=0)return idx;}
+  if(spShuffle)return spAleatorioProximo(spRepeat==="all");
+  const n=spIndex+1;
+  if(n<spQueue.length)return n;
+  return spRepeat==="all"?0:-1;
+}
+function spPrepararProxima(){
+  try{
+    if(spRepeat==="one"){window._spProx=null;return;}
+    const idx=spEscolherProxima();
+    if(idx<0||!spQueue[idx]){window._spProx=null;return;}
+    const e=spQueue[idx];
+    window._spProx={idx,id:e.id};
+    if(window._spProxBlob&&window._spProxBlob.id===e.id)return;
+    if(window._spProxBlob){URL.revokeObjectURL(window._spProxBlob.url);window._spProxBlob=null;}
+    const url=audioPlayUrl(e);
+    fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>{
+      if(!window._spProx||window._spProx.id!==e.id)return;
+      if(window._spProxBlob)URL.revokeObjectURL(window._spProxBlob.url);
+      window._spProxBlob={id:e.id,url:URL.createObjectURL(b)};
+    }).catch(()=>{});
   }catch(_){}
 }
 function spPlay(i,voltando){
@@ -4302,11 +4333,15 @@ function spPlay(i,voltando){
   window._spCurrentId=e.id;
   const audio=document.getElementById("sp-audio");
   const usedLight=audioPlayUrl(e)!==e.audio;
-  audio.src=audioPlayUrl(e);
+  const pronto=window._spProxBlob&&window._spProxBlob.id===e.id?window._spProxBlob:null;
+  if(window._spBlobAtual&&(!pronto||window._spBlobAtual!==pronto.url)){URL.revokeObjectURL(window._spBlobAtual);window._spBlobAtual=null;}
+  if(pronto){audio.src=pronto.url;window._spBlobAtual=pronto.url;window._spProxBlob=null;}
+  else audio.src=audioPlayUrl(e);
   try{audio.currentTime=0;}catch(_){}
   audio.play().then(()=>{
     _spFailStreak=0;
     spPlaying=true;
+    spPrepararProxima();
     spUpdateUI();
     spSyncLibUI();
     // Contador de plays
@@ -4469,6 +4504,12 @@ function spUpdateUI(){
   audio.addEventListener("ended",()=>{
     if(spQueue.length===0)return;
     if(spRepeat==="one"){audio.currentTime=0;audio.play();return;}
+    const px=window._spProx;
+    const filaOk=!manualQueue.length||(px&&manualQueue[0].id===px.id);
+    if(px&&filaOk&&spQueue[px.idx]&&spQueue[px.idx].id===px.id){
+      if(manualQueue.length&&manualQueue[0].id===px.id){manualQueue.shift();if(_queueOpen)renderQueue();}
+      spPlay(px.idx);return;
+    }
     // Fila manual tem prioridade
     if(manualQueue.length>0){
       const nextEntry=manualQueue.shift();
