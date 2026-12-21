@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<!-- Robô Compositor IA · v2 · 2026-12-21 -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16120b">
+<title>Robô Compositor IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f59e0b'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#16120b;--card:#211b11;--card2:#2a2215;--line:#3a2f1c;--txt:#f6efe2;--mut:#b5a78c;--gold:#f59e0b;--gold2:#fbbf24;--org:#ea580c;--ok:#22c55e;--err:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--txt)}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:20;background:rgba(22,18,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--org));display:grid;place-items:center;font-size:22px;box-shadow:0 4px 14px rgba(245,158,11,.35)}
+.brand b{display:block;font-size:16px;letter-spacing:.3px}
+.brand span{font-size:11px;color:var(--mut)}
+.hd-sp{flex:1}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:18px;position:relative}
+.ib .n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#1a1205;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.dot{position:absolute;bottom:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--err)}
+.dot.ok{background:var(--ok)}
+h2{font-size:13px;letter-spacing:1.2px;color:var(--gold2);margin:22px 0 10px;font-weight:800;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+.tab{padding:10px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;font-weight:700}
+.tab.on{border-color:var(--gold);color:var(--gold2);background:rgba(245,158,11,.1)}
+textarea,input[type=text],input[type=password]{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px;outline:none;font-size:15px}
+textarea:focus,input:focus{border-color:var(--gold)}
+textarea{resize:vertical;min-height:96px}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:8px 12px;border-radius:999px;border:1.5px solid #5a4a2c;background:transparent;color:var(--txt);font-size:13px;font-weight:600}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--org));border-color:transparent;color:#1a1205}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lbl{font-size:12px;color:var(--mut);font-weight:700;margin:14px 0 7px}
+.lbl:first-child{margin-top:0}
+.gen{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.gen button{display:block;width:100%;max-width:608px;margin:0 auto;height:56px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--org));color:#1a1205;font-size:17px;font-weight:800;box-shadow:0 8px 24px rgba(234,88,12,.35)}
+.gen button:disabled{opacity:.6}
+.btn{padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--txt);font-size:13px;font-weight:700}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--org));border:none;color:#1a1205}
+.btn.sm{padding:7px 10px;font-size:12px;border-radius:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#res{display:none}
+.title{font-size:24px;font-weight:800;line-height:1.2}
+.sub{color:var(--mut);font-size:14px;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta span{font-size:11px;padding:4px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.sec{margin-top:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sec-h b{font-size:12px;letter-spacing:1px;color:var(--gold2);text-transform:uppercase;flex:1}
+.sec pre{white-space:pre-wrap;font:inherit;font-size:15.5px;line-height:1.7;padding:12px}
+.alt{margin:0 12px 12px;border:1.5px solid var(--gold);border-radius:12px;padding:10px;background:rgba(245,158,11,.06)}
+.alt pre{padding:6px 2px 10px;font-size:14.5px}
+.alt .ot{font-size:11px;font-weight:800;color:var(--gold2);letter-spacing:1px}
+.rw{display:none;padding:0 12px 12px}
+.rw.on{display:block}
+.rw textarea{min-height:60px;font-size:14px}
+.suno{margin-top:12px}
+.suno pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto;margin-top:8px}
+.cnt{font-size:11px;font-weight:700}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-20px);opacity:0;transition:.25s;z-index:200;background:#2a2215;border:1px solid var(--gold);color:var(--txt);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:var(--err)}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-bottom:none;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet-h{display:flex;align-items:center;margin-bottom:12px}
+.sheet-h b{flex:1;font-size:17px}
+.x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+.steps{counter-reset:s;list-style:none;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;font-size:14px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1205;font-weight:800;font-size:13px;display:grid;place-items:center}
+a{color:var(--gold2)}
+.lib-it{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:8px}
+.lib-it div{flex:1;min-width:0}
+.lib-it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-it small{color:var(--mut);font-size:12px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}
+.sw small{display:block;color:var(--mut);font-size:11px}
+.sw input{-webkit-appearance:none;appearance:none;width:46px;height:26px;border-radius:13px;background:#555;position:relative;flex-shrink:0;transition:.2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{left:23px}
+.load{display:none;text-align:center;padding:30px 10px}
+.load.on{display:block}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{color:var(--mut);text-align:center;padding:24px 0;font-size:14px}
+.warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:12px;font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div class="logo">🤖</div>
+  <div class="brand"><b>Robô Compositor IA</b><span>Letras prontas para o Suno</span></div>
+  <div class="hd-sp"></div>
+  <button class="ib" onclick="abrirLib()" title="Minhas letras">📚<span class="n" id="lib-n">0</span></button>
+  <button class="ib" onclick="abrirCfg()" title="Configurar IA">⚙️<span class="dot" id="cfg-dot"></span></button>
+</div></header>
+
+<div class="wrap">
+  <div class="warn" id="aviso-chave" style="display:none">🔑 <b>Falta conectar a sua IA grátis.</b> Leva 1 minuto. <button class="btn sm gold" onclick="abrirCfg()" style="margin-left:6px">Conectar agora</button></div>
+
+  <div class="tabs" id="modos">
+    <button class="tab on" data-m="ideia" onclick="setModo('ideia')">💡 Ideia</button>
+    <button class="tab" data-m="comeco" onclick="setModo('comeco')">✍️ Começo</button>
+    <button class="tab" data-m="inspira" onclick="setModo('inspira')">🎧 Inspiração</button>
+  </div>
+
+  <div class="card" style="margin-top:10px">
+    <div id="campo-ideia">
+      <div class="lbl">Conte a história da música</div>
+      <textarea id="ideia" placeholder="Ex.: música para o aniversário de 30 anos da Ana, minha esposa. Nos conhecemos num show em 2015, ela ama praia e tem uma risada que contagia..."></textarea>
+      <div class="hint">Quanto mais detalhes reais (nomes, lugares, momentos), melhor a letra.</div>
+    </div>
+    <div id="campo-comeco" style="display:none">
+      <div class="lbl">Cole o começo que você já tem</div>
+      <textarea id="comeco" placeholder="Ex.: Eu te vi chegar naquele fim de tarde / O sol se escondendo e eu sem coragem..."></textarea>
+      <div class="hint">O robô mantém o seu trecho exatamente como está e completa a música.</div>
+    </div>
+    <div id="campo-inspira" style="display:none">
+      <div class="lbl">Cole uma letra de referência</div>
+      <textarea id="inspira" placeholder="Cole aqui uma letra que tem a emoção que você quer..."></textarea>
+      <div class="hint">Cria uma letra 100% nova, com a mesma emoção e o mesmo tema — sem copiar nenhuma frase.</div>
+    </div>
+    <div class="lbl">Título (opcional)</div>
+    <input type="text" id="titulo" placeholder="Deixe em branco para o robô sugerir">
+  </div>
+
+  <h2>Estilo</h2>
+  <div class="chips" id="c-genero"></div>
+
+  <h2>Clima</h2>
+  <div class="chips" id="c-clima"></div>
+
+  <h2>Voz</h2>
+  <div class="grid2" id="c-voz"></div>
+  <div class="lbl">Timbre (opcional)</div>
+  <div class="chips" id="c-timbre"></div>
+
+  <h2>Ritmo e tamanho</h2>
+  <div class="chips" id="c-ritmo"></div>
+  <div class="lbl">Tamanho da música</div>
+  <div class="chips" id="c-tam"></div>
+
+  <h2>Toques especiais (opcional)</h2>
+  <div class="chips" id="c-extras"></div>
+
+  <div class="load" id="load"><div class="spin"></div><div id="load-t">Compondo a sua letra…</div><div class="hint">Isso leva de 20 a 60 segundos.</div></div>
+
+  <div id="res"></div>
+  <div style="text-align:center;margin-top:28px"><button class="btn" onclick="pedirAjuda()">💬 Preciso de ajuda</button></div>
+</div>
+
+<div class="gen"><button id="btn-gen" onclick="gerar()">🎵 Criar letra</button></div>
+
+<!-- Configurar IA -->
+<div class="ov" id="ov-cfg" onclick="if(event.target===this)fecharOv('ov-cfg')"><div class="sheet">
+  <div class="sheet-h"><b>🔑 Conectar a sua IA (grátis)</b><button class="x" onclick="fecharOv('ov-cfg')">✕</button></div>
+  <div class="hint" style="font-size:13px">O robô escreve usando o Gemini, a IA do Google. Você cria uma chave gratuita com a sua conta Google — só precisa fazer isso uma vez.</div>
+  <ol class="steps">
+    <li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e entre com o seu Gmail.</li>
+    <li>Se aparecer um aviso de termos, aceite e continue.</li>
+    <li>Toque em <b>Create API key</b> (Criar chave de API).</li>
+    <li>Toque em <b>Copiar</b> ao lado da chave (ela começa com <b>AIza</b>).</li>
+    <li>Volte aqui, cole no campo abaixo e toque em <b>Conectar</b>.</li>
+  </ol>
+  <div class="row" style="flex-wrap:nowrap">
+    <input type="password" id="gem-key" placeholder="Cole aqui: AIza...">
+    <button class="btn gold" id="btn-key" onclick="validarChave()">Conectar</button>
+  </div>
+  <div class="hint">🔒 A chave fica salva só neste aparelho. Não compartilhe com ninguém.</div>
+  <div class="lbl" style="margin-top:16px">Modelo da IA</div>
+  <select id="gem-model" style="width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px" onchange="localStorage.setItem('rc_model',this.value)"></select>
+  <div class="hint">O <b>Flash</b> é grátis e rápido. O <b>Pro</b> escreve um pouco melhor, mas pode exigir cobrança ativada no Google.</div>
+  <label class="sw"><span>✍️ Revisão automática da letra<small>A IA confere rima e métrica antes de mostrar (mais lento, letra melhor)</small></span><input type="checkbox" id="rev" onchange="localStorage.setItem('rc_rev',this.checked?'1':'0')"></label>
+  <div class="lbl" style="margin-top:18px">📝 Minhas instruções (opcional)</div>
+  <textarea id="instr" placeholder="Regras que valem para todas as letras. Ex.: sempre rimas ricas, refrão curto, nada de palavrão, público evangélico..."></textarea>
+  <button class="btn" style="width:100%;margin-top:8px" onclick="salvarInstr()">💾 Salvar instruções</button>
+  <button class="btn" style="width:100%;margin-top:18px" onclick="pedirAjuda()">💬 Não consegui conectar — preciso de ajuda</button>
+</div></div>
+
+<!-- Minhas letras -->
+<div class="ov" id="ov-lib" onclick="if(event.target===this)fecharOv('ov-lib')"><div class="sheet">
+  <div class="sheet-h"><b>📚 Minhas letras</b><button class="x" onclick="fecharOv('ov-lib')">✕</button></div>
+  <div class="hint">Ficam salvas neste aparelho. Para não perder, use “Baixar todas” de vez em quando.</div>
+  <div id="lib-lista"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn sm" onclick="baixarTodas()">⬇️ Baixar todas (.txt)</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════ SUPORTE (troque o número aqui se mudar) ══════════
+const SUPORTE_WHATS="5511926029852";
+let _ultimoErro="";
+function pedirAjuda(){
+  const ua=navigator.userAgent;
+  const aparelho=/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iPhone":"Computador";
+  const nav=/Edg\//.test(ua)?"Edge":/SamsungBrowser/.test(ua)?"Samsung Internet":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"outro";
+  const msg="Olá! Comprei o Robô Compositor IA e preciso de ajuda.\n\n"+
+    "O que aconteceu: \n\n"+
+    "— Dados automáticos —\n"+
+    "IA conectada: "+(chave()?"sim":"não")+"\n"+
+    "Modelo: "+modelo()+"\n"+
+    "Aparelho: "+aparelho+" · "+nav+"\n"+
+    "Versão: v2\n"+
+    (_ultimoErro?"Último erro: "+_ultimoErro:"");
+  window.open("https://wa.me/"+SUPORTE_WHATS+"?text="+encodeURIComponent(msg),"_blank");
+}
+
+// ══════════ DADOS ══════════
+const GENEROS=[
+ {id:"sertanejo",l:"Sertanejo",en:"sertanejo, sertanejo romantico",ins:"acoustic guitar, violao, pedal steel guitar, bass, drums",pr:"lush strings, warm reverb"},
+ {id:"sertuniv",l:"Sertanejo Universitário",en:"sertanejo universitario",ins:"electric guitar, violao, bass, drums, synth",pr:"bright mix, festival sound"},
+ {id:"pagode",l:"Pagode",en:"pagode, samba pagode",ins:"cavaquinho, pandeiro, repique, banjo, bass",pr:"warm, rhythmic, soulful"},
+ {id:"samba",l:"Samba",en:"samba, brazilian samba",ins:"surdo, tamborim, cavaquinho, pandeiro",pr:"festive, percussive"},
+ {id:"funk",l:"Funk",en:"funk carioca, baile funk",ins:"808 bass, electronic drums, synth, samples",pr:"heavy bass, club sound"},
+ {id:"forro",l:"Forró",en:"forro, northeastern brazilian",ins:"accordion, triangle, zabumba",pr:"lively, warm, danceable"},
+ {id:"piseiro",l:"Piseiro",en:"piseiro, forro piseiro",ins:"accordion, electric guitar, bass, electronic drums",pr:"high energy, festival"},
+ {id:"arrocha",l:"Arrocha",en:"arrocha, romantic arrocha",ins:"electric guitar, keyboard, bass, drums",pr:"slow, emotional"},
+ {id:"mpb",l:"MPB",en:"MPB, musica popular brasileira",ins:"acoustic guitar, piano, bass, strings",pr:"sophisticated, poetic, warm"},
+ {id:"gospel",l:"Gospel",en:"gospel, christian worship",ins:"piano, electric guitar, bass, drums, choir",pr:"powerful, uplifting"},
+ {id:"pop",l:"Pop",en:"pop, brazilian pop",ins:"synth, electric guitar, bass, drums, vocal layers",pr:"polished, bright"},
+ {id:"rock",l:"Rock",en:"rock, brazilian rock",ins:"electric guitar, bass, drums",pr:"energetic, punchy"},
+ {id:"acustico",l:"Acústico",en:"acoustic, unplugged",ins:"acoustic guitar, soft percussion, piano",pr:"intimate, natural"},
+ {id:"infantil",l:"Infantil",en:"children's song, playful",ins:"ukulele, glockenspiel, claps, light drums",pr:"cheerful, simple, bright"},
+];
+const CLIMAS=[
+ {id:"romantico",l:"Romântico ❤️",en:"romantic, heartfelt"},{id:"alegre",l:"Alegre 😄",en:"happy, upbeat, joyful"},
+ {id:"emocionante",l:"Emocionante 🥹",en:"emotional, touching, tearjerker"},{id:"saudade",l:"Saudade 🌅",en:"nostalgic, saudade, bittersweet"},
+ {id:"festa",l:"Festa 🎉",en:"festive, party, celebratory"},{id:"fe",l:"Fé ✨",en:"spiritual, uplifting, hopeful"},
+ {id:"engracado",l:"Engraçado 😂",en:"funny, playful, lighthearted"},{id:"motivacao",l:"Motivação 💪",en:"motivational, powerful, anthemic"},
+];
+const TIMBRES=[
+ {id:"",l:"Padrão"},{id:"grossa",l:"Grossa",en:"deep baritone"},{id:"suave",l:"Suave",en:"smooth, breathy, intimate"},
+ {id:"rouca",l:"Rouca",en:"raspy, husky"},{id:"aguda",l:"Aguda",en:"high, bright, soaring"},{id:"potente",l:"Potente",en:"powerful belting"},
+];
+const RITMOS=[{id:"70",l:"Lento"},{id:"90",l:"Moderado"},{id:"110",l:"Animado"},{id:"130",l:"Rápido"}];
+const TAMANHOS={
+ curta:{l:"Curta (~2 min)",secs:["Verso 1","Refrão","Verso 2","Refrão Final"],nota:"Estrutura enxuta, seções de 4 linhas."},
+ normal:{l:"Normal (~3 min)",secs:["Intro","Verso 1","Pré-Refrão","Refrão","Verso 2","Bridge","Refrão Final"],nota:"Padrão de rádio, seções de 4 a 8 linhas."},
+ longa:{l:"Longa (~4 min)",secs:["Intro","Verso 1","Pré-Refrão","Refrão","Verso 2","Pré-Refrão 2","Refrão 2","Bridge","Refrão Final","Outro"],nota:"Música elaborada, seções de 6 a 8 linhas."},
+};
+const EXTRAS=[
+ {l:"Violão",en:"fingerpicked acoustic guitar"},{l:"Sanfona",en:"accordion"},{l:"Piano",en:"grand piano"},
+ {l:"Guitarra",en:"electric guitar"},{l:"Grave pesado",en:"heavy sub bass"},{l:"Coral",en:"choir, backing vocals"},
+ {l:"Dupla (2 vozes)",en:"vocal duet, two voices harmony"},{l:"Saxofone",en:"saxophone"},{l:"Cordas",en:"string section"},
+];
+const SUNO_TAG={"Intro":"[Intro]","Verso 1":"[Verse 1]","Verso 2":"[Verse 2]","Pré-Refrão":"[Pre-Chorus]","Pré-Refrão 2":"[Pre-Chorus]","Refrão":"[Chorus]","Refrão 2":"[Chorus]","Refrão Final":"[Final Chorus]","Bridge":"[Bridge]","Outro":"[Outro]"};
+
+// ══════════ ESTADO ══════════
+let modo="ideia", sel={genero:"sertanejo",clima:"romantico",voz:"m",timbre:"",ritmo:"90",tam:"normal",extras:[]};
+let atual=null; // {id,title,subtitle,key,chords,sections,struct,suno_style,info,genero,clima,voz,data}
+let letras=[];
+try{letras=JSON.parse(localStorage.getItem("rc_letras")||"[]");}catch(e){letras=[];}
+try{Object.assign(sel,JSON.parse(localStorage.getItem("rc_sel")||"{}"));}catch(e){}
+
+// ══════════ UI BÁSICA ══════════
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let _tt;function toast(m,tipo){if(tipo==="err")_ultimoErro=m;const t=$("toast");t.textContent=m;t.className="toast on"+(tipo==="err"?" err":"");clearTimeout(_tt);_tt=setTimeout(()=>t.className="toast",3200);}
+function abrirOv(id){$(id).classList.add("on");}
+function fecharOv(id){$(id).classList.remove("on");}
+function salvarSel(){localStorage.setItem("rc_sel",JSON.stringify(sel));}
+function chips(el,lista,chave,multi){
+  $(el).innerHTML=lista.map(x=>{const v=x.id!==undefined?x.id:x.l;const on=multi?sel[chave].includes(v):sel[chave]===v;
+    return `<button class="chip${on?" on":""}" data-v="${esc(v)}">${esc(x.l)}</button>`;}).join("");
+  $(el).querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+    if(multi){const i=sel[chave].indexOf(v);if(i>=0)sel[chave].splice(i,1);else sel[chave].push(v);}else sel[chave]=v;
+    salvarSel();chips(el,lista,chave,multi);});
+}
+function montarForm(){
+  chips("c-genero",GENEROS,"genero");chips("c-clima",CLIMAS,"clima");chips("c-timbre",TIMBRES,"timbre");
+  chips("c-ritmo",RITMOS,"ritmo");chips("c-tam",Object.entries(TAMANHOS).map(([id,v])=>({id,l:v.l})),"tam");chips("c-extras",EXTRAS,"extras",true);
+  $("c-voz").innerHTML=[["m","👨 Masculina"],["f","👩 Feminina"]].map(([v,l])=>`<button class="chip${sel.voz===v?" on":""}" style="padding:12px" onclick="sel.voz='${v}';salvarSel();montarForm()">${l}</button>`).join("");
+}
+function setModo(m){modo=m;document.querySelectorAll("#modos .tab").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  ["ideia","comeco","inspira"].forEach(x=>$("campo-"+x).style.display=x===m?"":"none");}
+
+// ══════════ IA (Gemini) ══════════
+function chave(){return localStorage.getItem("rc_key")||"";}
+function modelo(){return localStorage.getItem("rc_model")||"gemini-2.5-flash";}
+function statusChave(){const ok=!!chave();$("cfg-dot").className="dot"+(ok?" ok":"");$("aviso-chave").style.display=ok?"none":"";}
+function preencherModelos(lista){
+  const at=modelo();const ids=[...new Set([at,...lista])];
+  $("gem-model").innerHTML=ids.map(id=>`<option value="${esc(id)}"${id===at?" selected":""}>${esc(id)}${/flash/.test(id)?" (grátis)":/pro/.test(id)?" (melhor, pode ser pago)":""}</option>`).join("");
+}
+async function validarChave(){
+  const k=$("gem-key").value.trim();const b=$("btn-key");
+  if(!k){toast("Cole a chave primeiro","err");return;}
+  b.disabled=true;b.textContent="...";
+  try{
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+encodeURIComponent(k));
+    const d=await r.json();
+    if(!r.ok)throw new Error(d?.error?.message||"chave inválida");
+    const ids=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/",""))
+      .filter(id=>/^gemini-[\d.]+-(flash|pro)(-latest)?$/.test(id)||/^gemini-(flash|pro)-latest$/.test(id));
+    ids.sort((a,b)=>{const fa=/flash/.test(a)?0:1,fb=/flash/.test(b)?0:1;return fa-fb||b.localeCompare(a);});
+    localStorage.setItem("rc_key",k);
+    if(!localStorage.getItem("rc_model")||!ids.includes(modelo())){const f=ids.find(x=>x==="gemini-2.5-flash")||ids.find(x=>/flash/.test(x))||ids[0];if(f)localStorage.setItem("rc_model",f);}
+    preencherModelos(ids.length?ids:["gemini-2.5-flash","gemini-2.5-pro"]);
+    b.textContent="✓ OK";b.style.background="var(--ok)";statusChave();toast("✅ IA conectada! Pode criar a sua letra.");
+    setTimeout(()=>fecharOv("ov-cfg"),900);
+  }catch(e){b.textContent="Conectar";toast("Não conectou: "+traduzErro(e.message),"err");}
+  finally{b.disabled=false;}
+}
+function traduzErro(m){m=String(m||"");
+  if(/API key not valid|API_KEY_INVALID/i.test(m))return "a chave não é válida. Copie de novo no Google AI Studio.";
+  if(/quota|RESOURCE_EXHAUSTED|429/i.test(m))return "limite grátis do Google atingido por agora. Espere alguns minutos ou troque para o modelo Flash.";
+  if(/billing|FAILED_PRECONDITION/i.test(m))return "esse modelo exige cobrança ativada. Escolha um modelo Flash nas configurações.";
+  if(/not found|404/i.test(m))return "modelo indisponível. Escolha outro nas configurações.";
+  if(/Failed to fetch|NetworkError/i.test(m))return "sem internet ou conexão instável.";
+  return m;}
+async function ia(prompt,maxTok){
+  const k=chave();if(!k){abrirCfg();throw new Error("Conecte a sua IA primeiro");}
+  const instr=localStorage.getItem("rc_instr")||"";
+  const corpo={contents:[{role:"user",parts:[{text:prompt}]}],
+    generationConfig:{temperature:0.9,maxOutputTokens:Math.max(8192,(maxTok||2000)*4),responseMimeType:"application/json"}};
+  if(instr)corpo.systemInstruction={parts:[{text:"PREFERÊNCIAS FIXAS DO COMPOSITOR (siga sempre):\n"+instr+"\n\nO formato de resposta pedido (JSON) tem prioridade sobre qualquer formato citado acima."}]};
+  const tentar=async(m)=>{
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+encodeURIComponent(k),
+      {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo)});
+    const d=await r.json();
+    if(!r.ok){const e=new Error(d?.error?.message||("erro "+r.status));e.st=r.status;throw e;}
+    const c=(d.candidates||[])[0];
+    const txt=(c?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
+    if(!txt)throw new Error("a IA não devolveu texto ("+(c?.finishReason||"vazio")+")");
+    return txt;
+  };
+  try{return await tentar(modelo());}
+  catch(e){ // modelo pago/indisponível/limite → tenta o Flash
+    if(modelo()!=="gemini-2.5-flash"&&(e.st===429||e.st===404||e.st===400||e.st===403))return await tentar("gemini-2.5-flash");
+    throw e;}
+}
+function lerJSON(raw){
+  let t=String(raw).replace(/```json|```/g,"").trim();
+  try{return JSON.parse(t);}catch(e){}
+  const a=t.indexOf("{"),b=t.lastIndexOf("}");
+  if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1));}catch(e){}}
+  throw new Error("a IA respondeu num formato inesperado. Tente de novo.");
+}
+
+// ══════════ ESTILO DO SUNO ══════════
+function estiloSuno(){
+  const g=GENEROS.find(x=>x.id===sel.genero)||GENEROS[0], c=CLIMAS.find(x=>x.id===sel.clima)||CLIMAS[0];
+  const t=TIMBRES.find(x=>x.id===sel.timbre), voz=(sel.voz==="f"?"female vocals":"male vocals")+(t&&t.en?", "+t.en+" voice":"");
+  const ex=sel.extras.map(l=>(EXTRAS.find(x=>x.l===l)||{}).en).filter(Boolean);
+  const bpm=sel.ritmo;
+  const partes=[g.en,c.en,voz,bpm+" BPM",g.ins,ex.join(", "),g.pr,"brazilian portuguese lyrics, clear vocals, professional studio quality, radio-ready mix"];
+  let s=[...new Set(partes.filter(Boolean).join(", ").split(",").map(x=>x.trim()).filter(Boolean))].join(", ");
+  return s.length>1000?s.slice(0,997)+"...":s;
+}
+
+// ══════════ GERAR ══════════
+async function gerar(){
+  if(!chave()){abrirCfg();toast("Conecte a sua IA grátis primeiro","err");return;}
+  const tema=$(modo==="ideia"?"ideia":modo==="comeco"?"comeco":"inspira").value.trim();
+  if(!tema){toast(modo==="ideia"?"Conte a história da música":modo==="comeco"?"Cole o começo da música":"Cole a letra de referência","err");return;}
+  const g=GENEROS.find(x=>x.id===sel.genero), c=CLIMAS.find(x=>x.id===sel.clima), t=TIMBRES.find(x=>x.id===sel.timbre);
+  const tam=TAMANHOS[sel.tam]||TAMANHOS.normal, secs=tam.secs;
+  const vozL=(sel.voz==="f"?"Feminina":"Masculina")+(t&&t.id?" — "+t.l:"");
+  const ritmoL=(RITMOS.find(x=>x.id===sel.ritmo)||{}).l||"";
+  const titulo=$("titulo").value.trim();
+  const modoDesc=modo==="ideia"?"Crie a letra completa a partir desta ideia/história."
+    :modo==="comeco"?"O usuário já escreveu o começo. MANTENHA o trecho exatamente como está, no início da música, e complete toda a letra a partir dele, com a mesma voz e o mesmo esquema de rima."
+    :"MODO INSPIRAÇÃO: crie uma letra COMPLETAMENTE NOVA que preserva o tema, a emoção, a intensidade de cada parte e o esquema de rimas da referência, mas com TODAS as palavras, frases, imagens e situações criadas do zero. Nenhuma expressão da referência pode aparecer.";
+  const prompt=`Você é um dos maiores compositores de hits do Brasil — escreve músicas que tocam do carro ao TikTok e sabe como o Suno AI canta uma letra: linguagem natural, atual e rimas que grudam.
+
+MODO: ${modoDesc}
+
+TEMA / TEXTO DO USUÁRIO:
+${tema}
+
+ESPECIFICAÇÕES
+• Gênero: ${g.l}
+• Clima: ${c.l}
+• Ritmo: ${ritmoL} (${sel.ritmo} BPM)
+• Voz: ${vozL}
+• Seções, nesta ordem: ${secs.join(" › ")}
+${titulo?`• Título obrigatório: "${titulo}"\n`:""}${sel.extras.length?`• Toques especiais: ${sel.extras.join(", ")}\n`:""}• Tamanho: ${tam.nota}
+
+LINGUAGEM
+• Proibido linguagem antiga ou rebuscada ("ó coração", "teus olhos", "doce amor", "ardente paixão", "alma ferida").
+• Proibido gírias de internet forçadas ("lacra", "story", "feed", "tô on").
+• Português natural do dia a dia, que soe bem CANTADO; vocabulário que combine com o gênero ${g.l}.
+
+REGRAS DE OURO
+• Conte uma história com um conflito interno (medo, orgulho, dúvida, saudade) — o ouvinte precisa pensar "isso sou eu".
+• Se o usuário deu nomes, datas, lugares ou detalhes reais, USE-OS na letra de forma natural.
+• Mostre a emoção com cenas concretas, não com frases genéricas.
+• Verso 1 apresenta, Verso 2 aprofunda (nunca repete a mesma ideia), Pré-refrão admite, Refrão é o gancho simples que qualquer um canta na primeira vez, Bridge é a virada, Refrão Final muda 1 ou 2 linhas.
+• RIMA: toda seção com esquema AABB ou ABAB, sem verso solto. Versos da mesma seção com número de sílabas parecido (±2).
+• Zero verso de enchimento.
+
+ESTILO PARA O SUNO
+• "suno_style": entre 300 e 900 caracteres, em inglês, tags separadas por vírgula, sem frases: gênero › clima › voz › BPM › instrumentos específicos › produção.
+
+RESPOSTA: somente JSON válido, sem markdown:
+{"title":"título","subtitle":"frase curta que resume a música","key":"tom sugerido (ex.: Lá menor)","chords":"progressão (ex.: Am - F - C - G)","sections":{${secs.map(s=>`"${s}":"letra com quebras de linha \\n"`).join(",")}},"suno_style":"tags em inglês"}`;
+  carregando(true,"Compondo a sua letra…");
+  try{
+    let p=lerJSON(await ia(prompt,4000));
+    if(!p.sections||typeof p.sections!=="object")throw new Error("a IA não devolveu as partes da música. Tente de novo.");
+    if($("rev").checked){carregando(true,"Revisando rima e métrica…");p=await revisar(p,`${g.l}, ${c.l}, ${sel.ritmo} BPM, voz ${vozL}`);}
+    const struct=secs.filter(s=>typeof p.sections[s]==="string").concat(Object.keys(p.sections).filter(s=>!secs.includes(s)));
+    atual={id:Date.now(),title:p.title||titulo||"Sem título",subtitle:p.subtitle||"",key:p.key||"",chords:p.chords||"",
+      sections:p.sections,struct,suno_style:(()=>{const a=String(p.suno_style||""),b=estiloSuno();return (a.length>=250?a:b).slice(0,1000);})(),
+      genero:g.l,clima:c.l,voz:vozL,bpm:sel.ritmo,data:new Date().toLocaleDateString("pt-BR")};
+    guardar(atual);render();toast("🎵 Letra pronta!");
+    setTimeout(()=>$("res").scrollIntoView({behavior:"smooth"}),100);
+  }catch(e){toast("Erro: "+traduzErro(e.message),"err");}
+  finally{carregando(false);}
+}
+async function revisar(p,info){
+  try{
+    const prompt=`Você é um letrista profissional brasileiro e revisor exigente. Revise a letra abaixo (${info}) e devolva uma versão MELHOR.
+Confira e corrija seção por seção: 1) rima no esquema AABB ou ABAB, sem rimas pobres ou forçadas; 2) métrica parecida entre versos da mesma seção (±2 sílabas); 3) prosódia natural quando CANTADA em português do Brasil; 4) troque clichês por imagens concretas; 5) refrão com gancho forte e fácil de cantar, refrão final com 1-2 linhas diferentes; 6) a história avança sem repetir ideias.
+Mantenha o tema, os nomes, o título e AS MESMAS SEÇÕES (mesmos nomes).
+LETRA ATUAL: ${JSON.stringify({title:p.title,sections:p.sections})}
+Retorne SOMENTE o JSON {"title":"...","sections":{...mesmas chaves...}}`;
+    const r=lerJSON(await ia(prompt,4000)), ks=Object.keys(p.sections);
+    if(r&&r.sections&&ks.every(k=>typeof r.sections[k]==="string"&&r.sections[k].trim()))
+      return {...p,title:r.title||p.title,sections:Object.fromEntries(ks.map(k=>[k,r.sections[k]]))};
+  }catch(e){toast("Revisão não concluída — mostrando a 1ª versão","err");}
+  return p;
+}
+function carregando(on,t){$("load").classList.toggle("on",on);if(t)$("load-t").textContent=t;$("btn-gen").disabled=on;$("btn-gen").textContent=on?"⏳ Criando…":"🎵 Criar letra";if(on)$("load").scrollIntoView({behavior:"smooth",block:"center"});}
+
+// ══════════ RESULTADO ══════════
+function letraSuno(){return atual.struct.map(s=>(SUNO_TAG[s]||"["+s+"]")+"\n"+(atual.sections[s]||"").trim()).join("\n\n");}
+function render(){
+  const r=$("res");if(!atual){r.style.display="none";return;}
+  r.style.display="block";
+  const sid=s=>"s"+atual.struct.indexOf(s);
+  r.innerHTML=`<h2>Sua letra</h2>
+  <div class="card"><div class="title">${esc(atual.title)}</div>${atual.subtitle?`<div class="sub">${esc(atual.subtitle)}</div>`:""}
+    <div class="meta"><span>${esc(atual.genero)}</span><span>${esc(atual.clima)}</span><span>${esc(atual.voz)}</span><span>${esc(atual.bpm)} BPM</span>${atual.key?`<span>Tom: ${esc(atual.key)}</span>`:""}${atual.chords?`<span>${esc(atual.chords)}</span>`:""}</div></div>
+  ${atual.struct.map(s=>`<div class="sec" id="${sid(s)}"><div class="sec-h"><b>${esc(s)}</b>
+     ${/^Refrão/.test(s)?`<button class="btn sm" onclick="novosRefroes('${esc(s)}',this)">🎯 3 novos</button>`:""}
+     <button class="btn sm" onclick="document.getElementById('rw-${sid(s)}').classList.toggle('on')">✏️ Mudar</button></div>
+     <pre>${esc(atual.sections[s]||"")}</pre>
+     <div class="rw" id="rw-${sid(s)}"><textarea id="rwt-${sid(s)}" placeholder="O que você quer mudar? Ex.: mais alegre, citar o nome Ana, rima mais forte..."></textarea>
+       <button class="btn gold sm" style="margin-top:6px" onclick="reescrever('${esc(s)}',this)">🔄 Reescrever esta parte</button></div>
+     <div id="alt-${sid(s)}"></div></div>`).join("")}
+  <div class="card suno"><div class="row"><b style="flex:1">🎤 Para o Suno</b></div>
+    <div class="hint">No Suno, use o modo <b>Custom</b> (Personalizado): cole a letra em <b>Lyrics</b> e o estilo em <b>Style of Music</b>.</div>
+    <div class="row" style="margin-top:10px"><button class="btn gold" onclick="copiar(letraSuno(),'Letra copiada! Cole em Lyrics no Suno')">📋 Copiar letra</button>
+      <button class="btn" onclick="copiar(atual.suno_style,'Estilo copiado! Cole em Style of Music')">🎨 Copiar estilo</button></div>
+    <div class="row" style="margin-top:10px"><b style="font-size:12px;flex:1">Style of Music</b><span class="cnt" style="color:${atual.suno_style.length>1000?"var(--err)":"var(--ok)"}">${atual.suno_style.length}/1000</span></div>
+    <pre>${esc(atual.suno_style)}</pre></div>
+  <div class="row" style="margin-top:12px"><button class="btn" onclick="baixarTxt(atual)">⬇️ Baixar .txt</button><button class="btn" onclick="novaLetra()">➕ Nova letra</button></div>`;
+}
+function copiar(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("✅ "+msg)).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("✅ "+msg);});}
+function novaLetra(){atual=null;render();window.scrollTo({top:0,behavior:"smooth"});}
+async function novosRefroes(sec,btn){
+  btn.disabled=true;btn.textContent="✨ Criando…";
+  try{
+    const p=lerJSON(await ia(`Você é um dos maiores compositores de hits do Brasil. Crie 3 NOVOS REFRÕES, bem diferentes entre si (imagem, rima e gancho diferentes), para a música "${atual.title}" (${atual.genero}, ${atual.clima}, voz ${atual.voz}).
+LETRA COMPLETA PARA CONTEXTO: ${JSON.stringify(atual.sections)}
+REFRÃO ATUAL (não repita): ${atual.sections[sec]}
+Regras: 1 frase central que gruda; rima AABB ou ABAB; linguagem natural e cantável; 4 a 8 linhas; cenas concretas.
+Retorne SOMENTE o JSON {"opcoes":["refrão 1 com \\n","refrão 2","refrão 3"]}`,1500));
+    const ops=(p.opcoes||[]).filter(x=>typeof x==="string"&&x.trim()).slice(0,3);
+    if(!ops.length)throw new Error("a IA não devolveu opções");
+    const id="alt-s"+atual.struct.indexOf(sec);
+    $(id).innerHTML=`<div class="alt"><div class="ot">ESCOLHA UM DOS ${ops.length} REFRÕES</div>${ops.map((o,k)=>`<pre>${esc(o)}</pre><button class="btn gold sm" onclick="usarRefrao('${esc(sec)}',${k})">✅ Usar opção ${k+1}</button><hr style="border:none;border-top:1px dashed var(--line);margin:10px 0">`).join("")}<button class="btn sm" onclick="document.getElementById('${id}').innerHTML=''">🗑 Descartar</button></div>`;
+    $(id).dataset.ops=JSON.stringify(ops);
+  }catch(e){toast("Erro: "+traduzErro(e.message),"err");}
+  finally{btn.disabled=false;btn.textContent="🎯 3 novos";}
+}
+function usarRefrao(sec,k){const id="alt-s"+atual.struct.indexOf(sec);const ops=JSON.parse($(id).dataset.ops||"[]");if(!ops[k])return;atual.sections[sec]=ops[k];guardar(atual);render();toast("✅ Refrão trocado");}
+async function reescrever(sec,btn){
+  const id="s"+atual.struct.indexOf(sec), pedido=$("rwt-"+id).value.trim();
+  if(!pedido){toast("Escreva o que quer mudar","err");return;}
+  btn.disabled=true;btn.textContent="Reescrevendo…";
+  try{
+    const p=lerJSON(await ia(`Você é um dos maiores compositores de hits do Brasil. Reescreva APENAS a parte "${sec}" da música "${atual.title}" (${atual.genero}, ${atual.clima}).
+PEDIDO DO USUÁRIO: ${pedido}
+LETRA COMPLETA PARA CONTEXTO: ${JSON.stringify(atual.sections)}
+Mantenha rima AABB ou ABAB, métrica parecida com a original e linguagem natural e cantável.
+Retorne SOMENTE o JSON {"lyrics":"nova letra desta parte com \\n"}`,1000));
+    if(!p.lyrics)throw new Error("a IA não devolveu a nova parte");
+    atual.sections[sec]=p.lyrics;guardar(atual);render();toast("✨ Parte reescrita");
+  }catch(e){toast("Erro: "+traduzErro(e.message),"err");btn.disabled=false;btn.textContent="🔄 Reescrever esta parte";}
+}
+
+// ══════════ MINHAS LETRAS ══════════
+function guardar(l){const i=letras.findIndex(x=>x.id===l.id);if(i>=0)letras[i]=JSON.parse(JSON.stringify(l));else letras.unshift(JSON.parse(JSON.stringify(l)));
+  letras=letras.slice(0,200);try{localStorage.setItem("rc_letras",JSON.stringify(letras));}catch(e){toast("Memória do aparelho cheia — baixe e apague letras antigas","err");}$("lib-n").textContent=letras.length;}
+function abrirLib(){
+  $("lib-lista").innerHTML=letras.length?letras.map(l=>`<div class="lib-it"><div onclick="abrirLetra(${l.id})" style="cursor:pointer"><b>${esc(l.title)}</b><small>${esc(l.genero)} · ${esc(l.clima)} · ${esc(l.data)}</small></div>
+    <button class="btn sm" onclick="abrirLetra(${l.id})">Abrir</button><button class="btn sm" onclick="apagar(${l.id})">🗑</button></div>`).join(""):`<div class="empty">Nenhuma letra ainda. Crie a primeira! 🎵</div>`;
+  abrirOv("ov-lib");}
+function abrirLetra(id){const l=letras.find(x=>x.id===id);if(!l)return;atual=JSON.parse(JSON.stringify(l));fecharOv("ov-lib");render();setTimeout(()=>$("res").scrollIntoView({behavior:"smooth"}),80);}
+function apagar(id){const l=letras.find(x=>x.id===id);if(!l||!confirm('Apagar "'+l.title+'"?'))return;letras=letras.filter(x=>x.id!==id);localStorage.setItem("rc_letras",JSON.stringify(letras));$("lib-n").textContent=letras.length;abrirLib();}
+function txtDe(l){return `${l.title}\n${l.subtitle||""}\n${l.genero} · ${l.clima} · ${l.voz} · ${l.bpm} BPM${l.key?" · Tom: "+l.key:""}\n\n`+l.struct.map(s=>`[${s}]\n${(l.sections[s]||"").trim()}`).join("\n\n")+`\n\nSTYLE OF MUSIC (Suno):\n${l.suno_style}\n`;}
+function baixar(nome,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+function baixarTxt(l){baixar((l.title||"letra").replace(/[^\wÀ-ú -]/g,"").trim()+".txt",txtDe(l));}
+function baixarTodas(){if(!letras.length){toast("Nenhuma letra para baixar","err");return;}baixar("minhas-letras.txt",letras.map(txtDe).join("\n\n════════════════════\n\n"));}
+
+// ══════════ CONFIGURAÇÕES ══════════
+function abrirCfg(){$("gem-key").value=chave();const b=$("btn-key");if(chave()){b.textContent="✓ OK";b.style.background="var(--ok)";}else{b.textContent="Conectar";b.style.background="";}abrirOv("ov-cfg");}
+function salvarInstr(){localStorage.setItem("rc_instr",$("instr").value.trim());toast("✅ Instruções salvas");}
+
+// ══════════ INÍCIO ══════════
+montarForm();statusChave();
+preencherModelos(["gemini-2.5-flash","gemini-2.5-pro"]);
+$("rev").checked=localStorage.getItem("rc_rev")!=="0";
+$("instr").value=localStorage.getItem("rc_instr")||"";
+$("lib-n").textContent=letras.length;
+if(!chave())setTimeout(abrirCfg,600);
+</script>
+</body>
+</html>
