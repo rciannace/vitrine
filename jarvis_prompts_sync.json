@@ -1,6 +1,24 @@
 {
   "myPrompts": [
     {
+      "id": "mp1798165825989",
+      "title": "Papai noel no flagra",
+      "text": "Transforme esta mesma sala numa imagem de câmera de segurança à noite: ângulo aberto tipo olho de peixe, vista de um canto alto, visão noturna granulada levemente esverdeada. O Papai Noel (roupa vermelha, barba branca e saco de presentes) foi pego no meio da sala colocando presentes embaixo da árvore de Natal, olhando surpreso para a câmera. Coloque o texto da câmera em branco: 'CAM 01' no canto de cima à esquerda e '24/12/2026 02:13:47' no canto de cima à direita. Mantenha todos os móveis da sala. Formato vertical 4:5.",
+      "cat": "",
+      "tags": [],
+      "fav": false,
+      "hasImg": true
+    },
+    {
+      "id": "mp1798165823144",
+      "title": "Papai noel no flagra",
+      "text": "Transforme esta mesma sala numa imagem de câmera de segurança à noite: ângulo aberto tipo olho de peixe, vista de um canto alto, visão noturna granulada levemente esverdeada. O Papai Noel (roupa vermelha, barba branca e saco de presentes) foi pego no meio da sala colocando presentes embaixo da árvore de Natal, olhando surpreso para a câmera. Coloque o texto da câmera em branco: 'CAM 01' no canto de cima à esquerda e '24/12/2026 02:13:47' no canto de cima à direita. Mantenha todos os móveis da sala. Formato vertical 4:5.",
+      "cat": "",
+      "tags": [],
+      "fav": false,
+      "hasImg": true
+    },
+    {
       "id": "mp1792020707756",
       "title": "Gerar video por foto",
       "text": "Gpt\n/ai storyboard for brand shoot\n\n\nGemini\nGere um vídeo o GC baseado no storyboard que anexei vídeo vertical curto para venda no Instagram",
@@ -362,7 +380,8 @@
     "mpimg_mp1789822440605": "https://res.cloudinary.com/dftsx4wv0/image/upload/v1789822442/jarvis_gallery/mpimg_mp1789822440605.png",
     "mpimg_mp1790074018724": "https://res.cloudinary.com/dftsx4wv0/image/upload/v1790074020/jarvis_gallery/mpimg_mp1790074018724.jpg",
     "mpimg_mp1790701063264": "https://res.cloudinary.com/dftsx4wv0/image/upload/v1790701064/jarvis_gallery/mpimg_mp1790701063264.png",
-    "mpimg_mp1792020707756": "https://rciannace.github.io/vitrine/midia/jarvis/mpimg_mp1792020707756-mv8quzod.jpg"
+    "mpimg_mp1792020707756": "https://rciannace.github.io/vitrine/midia/jarvis/mpimg_mp1792020707756-mv8quzod.jpg",
+    "mpimg_mp1798165823144": "https://rciannace.github.io/vitrine/midia/jarvis/mpimg_mp1798165823144-my2di4zz.jpg"
   },
-  "savedAt": "2026-10-14T23:31:53.060Z"
+  "savedAt": "2026-12-25T02:30:28.112Z"
 }
